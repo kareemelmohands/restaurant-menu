@@ -1,4 +1,6 @@
 // بيانات المطعم: الاسم، اللوجو، الألوان، الترابيزات، المنيو.
+// كل صنف ليه صورة في فولدر photos/، والصور من Pexels (مجانية للاستخدام التجاري)
+// ومكتوب اسم المصور في آخر شاشة في المنيو.
 
 window.RESTAURANT = {
   slug: "om-samir",                       // معرف ثابت للمطعم (بيتخزن بيه السلة في المتصفح)
@@ -22,10 +24,10 @@ window.RESTAURANT = {
         '</svg>',
 
   colors: {
-    primary: "#12684f",
-    primaryDark: "#0a4133",
-    accent: "#e2b04a",
-    ink: "#12211c"
+    primary: "#14513c",
+    primaryDark: "#08130f",
+    accent: "#d8b45e",
+    ink: "#f4efe3"
   },
 
   currency: "جنيه",
@@ -68,10 +70,14 @@ window.RESTAURANT = {
     { id: "drinks",   name: "المشروبات" }
   ],
 
+  // المنيو: الأصناف اللي ليها صورة حقيقية بتشبهها. أي صنف مالوش صورة صادقة اتشال
+  // من الديمو بدل ما نعرض أكل تاني مكانه.
+  // photo: مسار الصورة، credit: اسم المصور على Pexels.
   menu: [
 
     {
-      id: "chicken-quarter", cat: "grill", name: "ربع فرخة مشوية", price: 95, icon: "skewer",
+      id: "chicken-quarter", cat: "grill", name: "ربع فرخة مشوية", price: 95,
+      photo: "photos/quarter-chicken.jpg", credit: "Umar Saudagar", pos: "50% 58%",
       desc: "ربع فرخة متبلة بالتوابل البلدية ومشوية على الفحم، ومعاها عيش بلدي وسلطة.",
       tag: "الأكثر طلبًا",
       options: [
@@ -84,7 +90,8 @@ window.RESTAURANT = {
       ]
     },
     {
-      id: "chicken-half", cat: "grill", name: "نص فرخة مشوية", price: 150, icon: "skewer",
+      id: "chicken-half", cat: "grill", name: "نص فرخة مشوية", price: 150,
+      photo: "photos/half-chicken.jpg", credit: "Mithul Varshan",
       desc: "نص فرخة على الفحم، تتقدم مع عيش وسلطة وطحينة.",
       options: [
         { id: "extras", label: "إضافات", type: "multi", choices: [
@@ -95,7 +102,8 @@ window.RESTAURANT = {
       ]
     },
     {
-      id: "kebab-kofta", cat: "grill", name: "كباب وكفتة", price: 220, icon: "skewer",
+      id: "kebab-kofta", cat: "grill", name: "كباب وكفتة", price: 220,
+      photo: "photos/kebab-kofta.jpg", credit: "Mohamed Olwy",
       desc: "سيخ كباب وسيخين كفتة على الفحم، مع أرز أو عيش بلدي.",
       options: [
         { id: "side", label: "مع الطلب", type: "single", required: true, choices: [
@@ -109,7 +117,8 @@ window.RESTAURANT = {
       ]
     },
     {
-      id: "shish", cat: "grill", name: "شيش طاووق", price: 165, icon: "skewer",
+      id: "shish", cat: "grill", name: "شيش طاووق", price: 165,
+      photo: "photos/shish-tawook.jpg", credit: "Deane Bayas",
       desc: "سيخين شيش طاووق متبلين ومشويين، مع عيش بلدي.",
       options: [
         { id: "extras", label: "إضافات", type: "multi", choices: [
@@ -120,7 +129,8 @@ window.RESTAURANT = {
     },
 
     {
-      id: "koshary", cat: "koshary", name: "كشري", price: 40, icon: "bowl",
+      id: "koshary", cat: "koshary", name: "كشري", price: 40,
+      photo: "photos/koshary.jpg", credit: "MADEINEGYPT.CA",
       desc: "كشري بالدقة والشطة والحمص، على أصوله.",
       tag: "الأشهر عندنا",
       options: [
@@ -137,7 +147,8 @@ window.RESTAURANT = {
       ]
     },
     {
-      id: "tagin-potato", cat: "koshary", name: "طاجن بطاطس باللحمة", price: 135, icon: "bowl",
+      id: "tagin-potato", cat: "koshary", name: "طاجن بطاطس باللحمة", price: 135,
+      photo: "photos/tagine-potato.jpg", credit: "Taryn Elliott",
       desc: "طاجن بطاطس وقطع لحمة في الفرن، بيتقدم مع عيش.",
       options: [
         { id: "extras", label: "إضافات", type: "multi", choices: [
@@ -147,18 +158,15 @@ window.RESTAURANT = {
       ]
     },
     {
-      id: "tagin-pasta", cat: "koshary", name: "طاجن مكرونة بالبشاميل", price: 110, icon: "bowl",
+      id: "tagin-pasta", cat: "koshary", name: "طاجن مكرونة بالبشاميل", price: 110,
+      photo: "photos/tagine-pasta.jpg", credit: "Ongkek Ebuen",
       desc: "مكرونة بالبشاميل مع لحمة مفرومة، متغطية بجبنة ومحمرة في الفرن.",
-      options: []
-    },
-    {
-      id: "fattah", cat: "koshary", name: "فتة لحمة", price: 160, icon: "bowl",
-      desc: "أرز وعيش محمص وسمنة، وقطع لحمة، بالطريقة البلدية.",
       options: []
     },
 
     {
-      id: "shawarma-beef", cat: "sandwich", name: "ساندوتش شاورما لحمة", price: 75, icon: "sandwich",
+      id: "shawarma-beef", cat: "sandwich", name: "ساندوتش شاورما لحمة", price: 75,
+      photo: "photos/shawarma-beef.jpg", credit: "Otitoju Olumide",
       desc: "شاورما لحمة مع طحينة ومخلل وبطاطس.",
       options: [
         { id: "bread", label: "نوع العيش", type: "single", required: true, choices: [
@@ -172,7 +180,8 @@ window.RESTAURANT = {
       ]
     },
     {
-      id: "shawarma-chicken", cat: "sandwich", name: "ساندوتش شاورما فراخ", price: 65, icon: "sandwich",
+      id: "shawarma-chicken", cat: "sandwich", name: "ساندوتش شاورما فراخ", price: 65,
+      photo: "photos/shawarma-chicken.jpg", credit: "Valeria Boltneva",
       desc: "شاورما فراخ مع تومية وبطاطس ومخلل.",
       options: [
         { id: "bread", label: "نوع العيش", type: "single", required: true, choices: [
@@ -186,7 +195,8 @@ window.RESTAURANT = {
       ]
     },
     {
-      id: "falafel", cat: "sandwich", name: "ساندوتش فلافل", price: 25, icon: "sandwich",
+      id: "falafel", cat: "sandwich", name: "ساندوتش فلافل", price: 25,
+      photo: "photos/falafel.jpg", credit: "Alesia Kozik",
       desc: "فلافل طازة مع طحينة وسلطة خضراء.",
       options: [
         { id: "extras", label: "إضافات", type: "multi", choices: [
@@ -195,29 +205,22 @@ window.RESTAURANT = {
         ]}
       ]
     },
-    {
-      id: "liver", cat: "sandwich", name: "ساندوتش كبدة إسكندراني", price: 55, icon: "sandwich",
-      desc: "كبدة إسكندراني بالتوم والشطة في عيش بلدي.",
-      options: []
-    },
 
     {
-      id: "tahina", cat: "mezze", name: "طحينة", price: 15, icon: "mezze",
-      desc: "طحينة بلدي بالليمون.",
-      options: []
-    },
-    {
-      id: "salad", cat: "mezze", name: "سلطة بلدي", price: 20, icon: "mezze",
+      id: "salad", cat: "mezze", name: "سلطة بلدي", price: 20,
+      photo: "photos/salad.jpg", credit: "Golboo Maghooli",
       desc: "طماطم وخيار وبصل وبقدونس بالليمون.",
       options: []
     },
     {
-      id: "baba", cat: "mezze", name: "بابا غنوج", price: 25, icon: "mezze",
+      id: "baba", cat: "mezze", name: "بابا غنوج", price: 25,
+      photo: "photos/baba-ghanoush.jpg", credit: "Anthony Rahayel",
       desc: "باذنجان مشوي بالطحينة والليمون.",
       options: []
     },
     {
-      id: "fries", cat: "mezze", name: "بطاطس محمرة", price: 30, icon: "mezze",
+      id: "fries", cat: "mezze", name: "بطاطس محمرة", price: 30,
+      photo: "photos/fries.jpg", credit: "Chen Te",
       desc: "بطاطس محمرة مقرمشة، بالملح والكمون.",
       options: [
         { id: "size", label: "الحجم", type: "single", required: true, choices: [
@@ -228,27 +231,26 @@ window.RESTAURANT = {
     },
 
     {
-      id: "tea", cat: "drinks", name: "شاي", price: 10, icon: "cup",
+      id: "tea", cat: "drinks", name: "شاي", price: 10,
+      photo: "photos/tea.jpg", credit: "Ebahir",
       desc: "شاي كشري ثقيل.",
       options: []
     },
     {
-      id: "coffee", cat: "drinks", name: "قهوة تركي", price: 20, icon: "coffee",
+      id: "coffee", cat: "drinks", name: "قهوة تركي", price: 20,
+      photo: "photos/coffee.jpg", credit: "المتوسمون",
       desc: "قهوة تركي على الرملة.",
       options: []
     },
     {
-      id: "water", cat: "drinks", name: "مياه معدنية", price: 7, icon: "cup",
+      id: "water", cat: "drinks", name: "مياه معدنية", price: 7,
+      photo: "photos/water.jpg", credit: "Snapwire",
       desc: "زجاجة ٦٠٠ مل.",
       options: []
     },
     {
-      id: "soda", cat: "drinks", name: "بيبسي", price: 15, icon: "cup",
-      desc: "كانز ٣٢٠ مل.",
-      options: []
-    },
-    {
-      id: "mango", cat: "drinks", name: "عصير مانجا", price: 35, icon: "cup",
+      id: "mango", cat: "drinks", name: "عصير مانجا", price: 35,
+      photo: "photos/mango.jpg", credit: "Wil Carranza",
       desc: "عصير مانجا طبيعي، حسب الموسم.",
       options: [
         { id: "size", label: "الحجم", type: "single", required: true, choices: [

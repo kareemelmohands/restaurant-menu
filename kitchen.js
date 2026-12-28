@@ -121,7 +121,7 @@
       var v = cleanCode($("codeEdit").value);
       if (!v) return;
       $("codeSheet").hidden = true;
-      Realtime.disconnect();
+      Orders.disconnect();
       state.orders = [];
       start(v);
     };
@@ -142,7 +142,8 @@
     state.orders = loadOrders(code);
     render();
 
-    Realtime.connect({
+    // كل الطلبات بتعدي من Orders (orders.js) — نفس النقطة اللي صفحة العميل بتستخدمها.
+    Orders.connect({
       code: code,
       role: "kitchen",
       onState: onConnState,
@@ -276,7 +277,7 @@
       if (order.id !== id) continue;
       if (STATUS_ORDER.indexOf(order.status) + 1 !== STATUS_ORDER.indexOf(to)) return;
       order.status = to;
-      Realtime.sendStatus(id, to);
+      Orders.placeStatus(id, to);
     }
     save();
     render();
