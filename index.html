@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#12684f" />
+<title>المنيو</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============ شاشة البوابة: مفيش باركود / المكان بعيد ============ -->
+<section class="gate" id="gate" hidden>
+  <div class="gate-inner">
+    <div class="gate-icon" id="gateIcon">▣</div>
+    <h1 id="gateTitle">امسح الباركود اللي على الترابيزة</h1>
+    <p id="gateText">المنيو بيفتح من باركود الترابيزة بس. قرّب الكاميرا من الباركود اللي قدامك.</p>
+    <button class="primary" id="gateBtn" type="button" hidden>حاول تاني</button>
+    <p class="gate-foot" id="gateFoot"></p>
+  </div>
+</section>
+
+<!-- ======================= شاشة البداية (اللوجو) ======================= -->
+<section class="splash" id="splash" hidden>
+  <div class="splash-inner">
+    <div class="splash-logo" id="splashLogo"></div>
+    <h1 class="splash-name" id="splashName"></h1>
+    <p class="splash-tag" id="splashTag"></p>
+    <p class="splash-table" id="splashTable"></p>
+    <div class="splash-bar"><span></span></div>
+  </div>
+  <button class="splash-skip" id="skipSplash" type="button">تخطي</button>
+</section>
+
+<!-- ======================= المنيو ======================= -->
+<main class="screen" id="menuScreen" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" id="brandLogo"></div>
+      <div class="brand-text">
+        <div class="brand-name" id="brandName"></div>
+        <div class="brand-meta" id="brandMeta"></div>
+      </div>
+    </div>
+    <span class="table-badge" id="tableBadge">ترابيزة 1</span>
+  </header>
+
+  <div class="conn" id="connBar" hidden><span class="dot"></span><span id="connText"></span></div>
+
+  <nav class="tabs" id="tabs" aria-label="أقسام المنيو"></nav>
+
+  <div class="menu-list" id="menuList"></div>
+
+  <footer class="foot">
+    <p id="footAddress"></p>
+    <p id="footHours"></p>
+    <p class="foot-qr"><button class="link-btn" id="qrBtn" type="button">باركود الترابيزة</button></p>
+  </footer>
+</main>
+
+<button class="cart-bar" id="cartBar" type="button" hidden>
+  <span class="cart-bar-side"><span class="cart-count" id="cartCount">0</span> السلة</span>
+  <span class="cart-bar-total" id="cartTotal"></span>
+</button>
+
+<!-- ======================= تفاصيل صنف ======================= -->
+<div class="sheet-wrap" id="itemSheet" hidden>
+  <div class="backdrop" data-close></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="itemName">
+    <div class="handle"></div>
+    <button class="sheet-close" data-close type="button" aria-label="إغلاق">×</button>
+    <div class="sheet-body" id="itemBody"></div>
+    <div class="sheet-foot">
+      <div class="qty">
+        <button type="button" id="qMinus" aria-label="تقليل">−</button>
+        <span id="qValue">1</span>
+        <button type="button" id="qPlus" aria-label="زيادة">+</button>
+      </div>
+      <button class="primary" id="addBtn" type="button">أضف للسلة</button>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= السلة والتأكيد ======================= -->
+<div class="sheet-wrap" id="cartSheet" hidden>
+  <div class="backdrop" data-close></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="handle"></div>
+    <button class="sheet-close" data-close type="button" aria-label="إغلاق">×</button>
+    <div class="sheet-body">
+      <h2 id="cartTitle">السلة</h2>
+      <div id="cartLines"></div>
+      <div class="totals" id="cartTotals"></div>
+
+      <form class="details" id="detailsForm" novalidate>
+        <h3>بيانات الطلب</h3>
+        <label id="rowName">اسمك (اختياري)
+          <input id="fName" name="name" autocomplete="name" />
+        </label>
+        <label id="rowPhone">الموبايل
+          <input id="fPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" />
+        </label>
+        <label id="rowAddress">العنوان
+          <textarea id="fAddress" name="address" rows="2"></textarea>
+        </label>
+        <label>ملاحظات (اختياري)
+          <input id="fNotes" name="notes" placeholder="مثال: بدون شطة، عيش زيادة" />
+        </label>
+        <p class="err" id="formErr" hidden></p>
+      </form>
+
+      <h3>طريقة الدفع</h3>
+      <div class="pay" id="payOptions"></div>
+      <div class="pay-info" id="payInfo" hidden></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="primary wide" id="sendBtn" type="button">تأكيد الطلب</button>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= الطلب وصل ======================= -->
+<div class="sheet-wrap" id="sentSheet" hidden>
+  <div class="backdrop"></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sentTitle">
+    <div class="handle"></div>
+    <div class="sheet-body" id="sentBody"></div>
+    <div class="sheet-foot">
+      <button class="primary wide" id="newOrderBtn" type="button">اطلب حاجة تانية</button>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= الباركود ======================= -->
+<div class="sheet-wrap" id="qrSheet" hidden>
+  <div class="backdrop" data-close></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="handle"></div>
+    <button class="sheet-close" data-close type="button" aria-label="إغلاق">×</button>
+    <div class="sheet-body qr-body">
+      <h2 id="qrTitle">باركود الترابيزة</h2>
+      <div class="qr-box" id="qrBox"></div>
+      <p class="qr-url" id="qrUrl"></p>
+      <p class="muted">الباركود ده بتاع الترابيزة اللي إنت قاعد عليها. لو مش شغال، كلم الجرسون.</p>
+    </div>
+  </section>
+</div>
+
+<script src="vendor/mqtt.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="data.js"></script>
+<script src="realtime.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

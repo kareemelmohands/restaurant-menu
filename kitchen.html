@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0a4133" />
+<title>شاشة المطبخ</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="kitchen.css" />
+</head>
+<body class="kitchen">
+
+<!-- ============ شاشة إدخال كود الربط ============ -->
+<section class="setup" id="setup">
+  <div class="setup-box">
+    <div class="setup-logo" id="setupLogo"></div>
+    <h1>شاشة المطبخ</h1>
+    <p class="muted">اكتب كود الربط اللي في صفحة العميل. نفس الكود = نفس الطلبات.</p>
+    <input id="codeInput" placeholder="مثال: SAMIR-2026" autocomplete="off" autocapitalize="characters" />
+    <button class="primary wide" id="startBtn" type="button">ابدأ استقبال الطلبات</button>
+    <p class="muted small" id="setupErr" hidden></p>
+  </div>
+</section>
+
+<!-- ============ الشاشة ============ -->
+<main class="k-main" id="kMain" hidden>
+  <header class="k-top">
+    <div class="k-brand">
+      <div class="brand-logo" id="kLogo"></div>
+      <div>
+        <div class="k-name" id="kName"></div>
+        <div class="k-sub">شاشة المطبخ</div>
+      </div>
+    </div>
+    <div class="k-actions">
+      <button class="pill-btn" id="soundBtn" type="button">الصوت: شغال</button>
+      <button class="pill-btn" id="codeBtn" type="button">الكود</button>
+    </div>
+  </header>
+
+  <div class="conn" id="kConn" hidden><span class="dot"></span><span id="kConnText"></span></div>
+
+  <div class="k-stats" id="kStats"></div>
+
+  <div class="board" id="board">
+    <section class="col" data-status="new">
+      <h2>جديد <span class="cnt" id="cntNew">0</span></h2>
+      <div class="col-body" id="colNew"></div>
+    </section>
+    <section class="col" data-status="preparing">
+      <h2>بيتحضر <span class="cnt" id="cntPreparing">0</span></h2>
+      <div class="col-body" id="colPreparing"></div>
+    </section>
+    <section class="col" data-status="done">
+      <h2>تم التسليم <span class="cnt" id="cntDone">0</span>
+        <button class="clear-btn" id="clearDone" type="button">مسح</button>
+      </h2>
+      <div class="col-body" id="colDone"></div>
+    </section>
+  </div>
+</main>
+
+<div class="sheet-wrap" id="codeSheet" hidden>
+  <div class="backdrop" data-close></div>
+  <section class="sheet" role="dialog" aria-modal="true">
+    <div class="handle"></div>
+    <button class="sheet-close" data-close type="button" aria-label="إغلاق">×</button>
+    <div class="sheet-body">
+      <h2>كود الربط</h2>
+      <p class="muted">الكود ده لازم يكون نفسه في صفحة العميل. غيّره من هنا لو حبيت.</p>
+      <input id="codeEdit" class="code-edit" />
+      <button class="primary wide" id="codeSave" type="button" style="margin-top:12px">حفظ واتصال</button>
+    </div>
+  </section>
+</div>
+
+<script src="vendor/mqtt.min.js"></script>
+<script src="data.js"></script>
+<script src="realtime.js"></script>
+<script src="kitchen.js"></script>
+</body>
+</html>
