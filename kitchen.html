@@ -10,18 +10,6 @@
 </head>
 <body class="kitchen">
 
-<!-- ============ شاشة إدخال كود الربط ============ -->
-<section class="setup" id="setup">
-  <div class="setup-box">
-    <div class="setup-logo" id="setupLogo"></div>
-    <h1>شاشة المطبخ</h1>
-    <p class="muted">اكتب كود الربط اللي في صفحة العميل. نفس الكود = نفس الطلبات.</p>
-    <input id="codeInput" placeholder="مثال: SAMIR-2026" autocomplete="off" autocapitalize="characters" />
-    <button class="primary wide" id="startBtn" type="button">ابدأ استقبال الطلبات</button>
-    <p class="muted small" id="setupErr" hidden></p>
-  </div>
-</section>
-
 <!-- ============ الشاشة ============ -->
 <main class="k-main" id="kMain" hidden>
   <header class="k-top">
@@ -34,7 +22,6 @@
     </div>
     <div class="k-actions">
       <button class="pill-btn" id="soundBtn" type="button">الصوت: شغال</button>
-      <button class="pill-btn" id="codeBtn" type="button">الكود</button>
     </div>
   </header>
 
@@ -60,35 +47,6 @@
   </div>
 </main>
 
-<div class="sheet-wrap" id="codeSheet" hidden>
-  <div class="backdrop" data-close></div>
-  <section class="sheet" role="dialog" aria-modal="true">
-    <div class="handle"></div>
-    <button class="sheet-close" data-close type="button" aria-label="إغلاق">×</button>
-    <div class="sheet-body">
-      <h2>كود الربط</h2>
-      <p class="muted">الكود ده لازم يكون نفسه في صفحة العميل. غيّره من هنا لو حبيت.</p>
-      <input id="codeEdit" class="code-edit" />
-      <button class="primary wide" id="codeSave" type="button" style="margin-top:12px">حفظ واتصال</button>
-    </div>
-  </section>
-</div>
-
-<!-- Firebase: إعداد المشروع + سكربتات SDK (compat) قبل orders.js -->
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyD7dtKDNewdsz-vdTq8HcgK8yeI6CJNhBI",
-  authDomain: "restaurant-menu-demo-5b1d3.firebaseapp.com",
-  databaseURL: "https://restaurant-menu-demo-5b1d3-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "restaurant-menu-demo-5b1d3",
-  storageBucket: "restaurant-menu-demo-5b1d3.firebasestorage.app",
-  messagingSenderId: "292725080175",
-  appId: "1:292725080175:web:3a33da9bd1bdec48f88d9a"
-};
-window.FIREBASE_CONFIG = firebaseConfig;
-</script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="vendor/mqtt.min.js"></script>
 <script src="data.js"></script>
 <script src="realtime.js"></script>

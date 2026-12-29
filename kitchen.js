@@ -86,58 +86,42 @@
   }
 
   function init() {
-    $("setupLogo").innerHTML = R.logo || "";
     $("kLogo").innerHTML = R.logo || "";
     $("kName").textContent = R.name;
 
+    // كود الربط مبقى ظاهر في الشاشة: بيتقرا من لينك المطبخ (?c=...)
+    // أو آخر كود اتحفظ، ولو مفيش حاجة بنستخدم كود المطعم اللي في data.js.
     var params = new URLSearchParams(location.search);
     var saved = store("rm-kitchen-code");
-    var code = cleanCode(params.get("c")) || cleanCode(saved) || "";
-    $("codeInput").value = code || (typeof R.linkCode === "string" ? R.linkCode : "");
-    $("codeEdit").value = $("codeInput").value;
+    var code = cleanCode(params.get("c")) || cleanCode(saved) ||
+      cleanCode(typeof R.linkCode === "string" ? R.linkCode : "");
 
-    if (code) start(code);
-    else $("setup").hidden = false;
+    if (code) {
+      start(code);
+    } else {
+      // مفيش كود خالص: الشاشة بتفتح وتقول إنها مش متربطة بدل ما تفضل فاضية
+      $("kMain").hidden = false;
+      var bar = $("kConn");
+      bar.hidden = false;
+      bar.className = "conn offline";
+      $("kConnText").textContent = "الشاشة مش متربطة بمطعم — افتحها من لينك المطبخ.";
+      state.orders = [];
+      render();
+    }
 
-    $("startBtn").onclick = function () {
-      var v = cleanCode($("codeInput").value);
-      if (!v) {
-        $("setupErr").hidden = false;
-        $("setupErr").textContent = "الكود لازم حروف وأرقام إنجليزي، 4 حروف على الأقل.";
-        return;
-      }
-      $("setupErr").hidden = true;
-      start(v);
-    };
     $("soundBtn").onclick = function () {
       state.sound = !state.sound;
       $("soundBtn").textContent = "الصوت: " + (state.sound ? "شغال" : "مقفول");
-    };
-    $("codeBtn").onclick = function () {
-      $("codeEdit").value = state.code || "";
-      $("codeSheet").hidden = false;
-    };
-    $("codeSave").onclick = function () {
-      var v = cleanCode($("codeEdit").value);
-      if (!v) return;
-      $("codeSheet").hidden = true;
-      Orders.disconnect();
-      state.orders = [];
-      start(v);
     };
     $("clearDone").onclick = function () {
       state.orders = state.orders.filter(function (o) { return o.status !== "done"; });
       save(); render();
     };
-    document.querySelectorAll("[data-close]").forEach(function (el) {
-      el.onclick = function () { $("codeSheet").hidden = true; };
-    });
   }
 
   function start(code) {
     state.code = code;
     store("rm-kitchen-code", code);
-    $("setup").hidden = true;
     $("kMain").hidden = false;
     state.orders = loadOrders(code);
     render();
@@ -157,11 +141,11 @@
     bar.hidden = false;
     if (name === "invalid") {
       bar.className = "conn offline";
-      $("kConnText").textContent = "كود الربط مش مظبوط. اكتب كود فيه حروف وأرقام إنجليزي.";
+      $("kConnText").textContent = "الشاشة مش متربطة بمطعم — افتحها من لينك المطبخ.";
       return;
     }
-    if (name === "online") { bar.className = "conn online"; $("kConnText").textContent = "متصل — الطلبات بتوصل لحظيًا (كود " + state.code + ")"; }
-    else if (name === "local") { bar.className = "conn local"; $("kConnText").textContent = "وضع محلي: بيستقبل من تابات نفس الجهاز بس (كود " + state.code + ")"; }
+    if (name === "online") { bar.className = "conn online"; $("kConnText").textContent = "متصل — الطلبات بتوصل لحظيًا"; }
+    else if (name === "local") { bar.className = "conn local"; $("kConnText").textContent = "وضع محلي: بيستقبل من تابات نفس الجهاز بس"; }
     else if (name === "offline") { bar.className = "conn offline"; $("kConnText").textContent = "النت قطع — بجرّب أرجع الاتصال"; }
     else { bar.className = "conn"; $("kConnText").textContent = "بيحاول يتصل…"; }
   }

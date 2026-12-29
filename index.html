@@ -32,33 +32,61 @@
   <button class="splash-skip" id="skipSplash" type="button">ابدأ</button>
 </section>
 
-<!-- ======================= الستوري ======================= -->
-<main class="story" id="storyScreen" hidden>
+<!-- ======================= المنيو ======================= -->
+<main class="app" id="app" hidden>
 
   <header class="hud" id="hud">
     <div class="hud-brand">
       <div class="hud-logo" id="hudLogo"></div>
       <div class="hud-txt">
         <div class="hud-name" id="hudName"></div>
-        <div class="hud-sub"><span id="hudCat"></span><span class="sep">·</span><span id="hudTable"></span></div>
+        <div class="hud-sub"><span id="hudCat">المنيو</span><span class="sep">·</span><span id="hudTable"></span></div>
       </div>
     </div>
-    <div class="hud-right">
-      <div class="hud-idx" id="hudIdx">01<span>/17</span></div>
-      <button class="hud-status" id="hudStatus" type="button" hidden><span class="dot"></span><span id="hudStatusText"></span></button>
-    </div>
+    <button class="hud-status" id="hudStatus" type="button" hidden><span class="dot"></span><span id="hudStatusText"></span></button>
   </header>
 
-  <div class="feed" id="feed" tabindex="-1"></div>
+  <div class="views" id="views">
 
-  <nav class="rail" id="rail" aria-label="أقسام المنيو"></nav>
+    <!-- ---------- الأقسام ---------- -->
+    <section class="view view-home" id="viewHome">
+      <div class="home-head">
+        <h1>اختار القسم</h1>
+        <p>كل قسم فيه أصنافه — افتح القسم وشوف كل حاجة مرة واحدة.</p>
+      </div>
+      <div class="sec-list" id="secList"></div>
+      <footer class="home-foot">
+        <div class="info-logo" id="footLogo"></div>
+        <h2 id="footName"></h2>
+        <p class="info-tag" id="footTag"></p>
+        <div class="info-rows" id="footRows"></div>
+      </footer>
+    </section>
+
+    <!-- ---------- أصناف القسم ---------- -->
+    <section class="view view-section" id="viewSection" hidden>
+      <div class="sec-head">
+        <button class="back" id="backBtn" type="button" aria-label="رجوع للأقسام">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <div class="sec-title">
+          <h1 id="secTitle"></h1>
+          <span id="secCount"></span>
+        </div>
+      </div>
+      <nav class="pills" id="pills" aria-label="أقسام المنيو"></nav>
+      <div class="grid" id="itemGrid"></div>
+      <div class="grid-foot" id="gridFoot"></div>
+    </section>
+
+  </div>
 
   <div class="tray" id="tray">
     <button class="tray-btn" id="trayBtn" type="button" aria-label="افتح السلة">
       <span class="tray-thumbs" id="trayThumbs"></span>
       <span class="tray-txt">
         <b id="trayTotal">الصينية فاضية</b>
-        <span id="trayCount">دوس + على أي طبق</span>
+        <span id="trayCount">دوس على أي طبق</span>
       </span>
       <span class="tray-go" id="trayGo">السلة</span>
     </button>
@@ -134,40 +162,9 @@
   </section>
 </div>
 
-<!-- ======================= الباركود ======================= -->
-<div class="sheet-wrap" id="qrSheet" hidden>
-  <div class="backdrop" data-close></div>
-  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
-    <div class="handle"></div>
-    <button class="sheet-close" data-close type="button" aria-label="إغلاق">×</button>
-    <div class="sheet-body qr-body">
-      <h2 id="qrTitle">باركود الترابيزة</h2>
-      <div class="qr-box" id="qrBox"></div>
-      <p class="qr-url" id="qrUrl"></p>
-      <p class="muted">الباركود ده بتاع الترابيزة اللي إنت قاعد عليها. لو مش شغال، كلم الجرسون.</p>
-    </div>
-  </section>
-</div>
-
 <div class="toast" id="toast" hidden><span id="toastText"></span><button type="button" id="toastAct" hidden></button></div>
 
-<!-- Firebase: إعداد المشروع + سكربتات SDK (compat) قبل orders.js -->
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyD7dtKDNewdsz-vdTq8HcgK8yeI6CJNhBI",
-  authDomain: "restaurant-menu-demo-5b1d3.firebaseapp.com",
-  databaseURL: "https://restaurant-menu-demo-5b1d3-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "restaurant-menu-demo-5b1d3",
-  storageBucket: "restaurant-menu-demo-5b1d3.firebasestorage.app",
-  messagingSenderId: "292725080175",
-  appId: "1:292725080175:web:3a33da9bd1bdec48f88d9a"
-};
-window.FIREBASE_CONFIG = firebaseConfig;
-</script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="vendor/mqtt.min.js"></script>
-<script src="vendor/qrcode.js"></script>
 <script src="data.js"></script>
 <script src="realtime.js"></script>
 <script src="orders.js"></script>
